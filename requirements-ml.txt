@@ -1,0 +1,3 @@
+-r requirements.txt
+torch>=2.2
+ultralytics>=8.3

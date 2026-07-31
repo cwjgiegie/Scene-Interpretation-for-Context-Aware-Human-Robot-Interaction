@@ -1,0 +1,5 @@
+﻿split,sample_id,object_instance_id,true_class,orientation_label_metadata_only,matched_at_mask_iou_0_5,predicted_class,class_correct_if_matched,confidence,mask_iou
+test,P013,P013_red,red_brick,upright,True,red_brick,True,0.565825,0.823847
+test,P044,P044_blue,blue_cylinder,on_side,False,absent,,,0.0
+test,P044,P044_red,red_brick,upside_down,True,red_brick,True,0.365195,0.669416
+test,P044,P044_yellow,yellow_brick,upside_down,True,yellow_brick,True,0.826703,0.68257

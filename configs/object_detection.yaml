@@ -1,0 +1,24 @@
+object_detection:
+  model: "models/yolo11n.pt"
+  confidence_threshold: 0.35
+  inference_interval: 3
+  display_width: 960
+  display_height: 540
+  target_classes:
+    - person
+    - bottle
+    - cup
+    - cell phone
+    - mouse
+
+task_zones:
+  handover_zone:
+    x1_ratio: 0.35
+    y1_ratio: 0.45
+    x2_ratio: 0.62
+    y2_ratio: 0.82
+  object_zone:
+    x1_ratio: 0.05
+    y1_ratio: 0.50
+    x2_ratio: 0.35
+    y2_ratio: 0.92

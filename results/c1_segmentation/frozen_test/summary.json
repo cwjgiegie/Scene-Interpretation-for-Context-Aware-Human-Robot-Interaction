@@ -1,0 +1,27 @@
+{
+  "schema_version": "c1_yolo_seg_frozen_evaluation_v2",
+  "status": "pilot_gate_passed",
+  "split": "test",
+  "test_split_opened": true,
+  "protocol_sha256": "A16AF026E4315F1D37DA836A84CEE5DEA9454CD0388ADA1FED14C7778B80D0AB",
+  "weights_sha256": "9E82835F0A45F8744C6CBCE53DF19DB567D23C82E37F2D871DC4A3370AF9B303",
+  "images": 2,
+  "ground_truth_objects": 4,
+  "predictions": 5,
+  "matched_objects_iou_at_least_0_5": 3,
+  "unmatched_predictions_unscored": 2,
+  "false_positive_predictions": null,
+  "object_recall": 0.75,
+  "object_precision": null,
+  "matched_class_accuracy": 1.0,
+  "matched_mean_mask_iou": 0.725278,
+  "gate_thresholds": {
+    "minimum_test_object_recall": 0.75,
+    "minimum_test_class_accuracy_on_matched_objects": 0.75,
+    "minimum_test_mean_mask_iou_on_matched_objects": 0.7,
+    "interpretation": "Exploratory gate only because the frozen test contains four objects. Passing does not establish population-level accuracy."
+  },
+  "pilot_gate_passed": true,
+  "interpretation": "This is a small-sample segmentation feasibility result. It does not measure orientation accuracy or establish population-level generalisation.",
+  "partial_annotation_note": "Only requested target instances were annotated. Unmatched predictions can be real unlabelled LEGO distractors, so false positives and precision are not estimable."
+}

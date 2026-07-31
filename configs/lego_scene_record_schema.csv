@@ -1,0 +1,12 @@
+column,required,allowed_values,purpose
+source_id,yes,free_text,Dataset or clip identifier such as mujoco_scene_001 or zed_lab_run_01.
+frame_id,yes,integer,Frame index or still-image index.
+time_s,yes,float,Timestamp in seconds. Use 0 for still images.
+object_id,yes,free_text,Stable object identifier such as brick_01.
+object_class,yes,free_text,Known object class such as lego_2x4_brick.
+observed_state_label,yes,upright_ready|upside_down|on_side|outside_target_area|occluded_or_uncertain,State estimated by a method or entered by manual review.
+target_area_status,yes,inside|outside|unknown,Whether the object centroid is inside the declared target area.
+confidence,yes,0_to_1,Confidence score from detector or manual estimate.
+manual_state_label,no,upright_ready|upside_down|on_side|outside_target_area|occluded_or_uncertain,Ground-truth label used for evaluation.
+manual_recommended_action,no,ready_to_use|flip_required|rotate_or_reposition|reposition_required|inspect_again,Ground-truth action used for evaluation.
+notes,no,free_text,Short note about occlusion ambiguity or setup.

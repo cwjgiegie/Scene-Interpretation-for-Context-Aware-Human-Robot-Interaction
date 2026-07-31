@@ -1,0 +1,24 @@
+column,required,allowed_values,purpose
+image_id,yes,free_text,Unique exported RGB keyframe identifier.
+source_svo2,yes,free_text,Original SVO2 filename or synthetic scene source.
+frame_id,yes,integer,Original frame number.
+time_s,yes,float,Timestamp in seconds.
+source_domain,yes,synthetic|real_zed|real_realsense,Data origin.
+split,yes,train|validation|test,Assigned at scene or recording-family level before training.
+scenario_family,yes,free_text,Physical arrangement family used to prevent video/repeat leakage across splits.
+object_instance_id,yes,free_text,Stable instance identifier within image.
+object_class,yes,red_brick|yellow_brick|blue_cylinder|blue_brick|baseplate|occluder,Training/evaluation class.
+instance_mask_path,conditional,free_text,Reviewed instance mask or polygon export path for trainable segmentation classes.
+bbox_xyxy,conditional,four_pixels,Reviewed bounding box derived from mask or manually checked.
+baseplate_mask_path,yes,free_text,Reviewed blue-baseplate outer mask or quadrilateral path.
+orientation_label,yes,upright|upside_down|on_side|uncertain,Manual orientation ground truth.
+spatial_label,yes,inside_full|boundary_overlap|outside|spatial_uncertain,Full-footprint relation to blue baseplate.
+visibility_label,yes,clear|partial_occlusion|not_visible|glare_or_blur,Manual evidence-quality label.
+primary_task_state,yes,upright_inside_full|upside_down|on_side|boundary_overlap|outside_or_not_visible,Derived five-way task label.
+uncertain_eligible,yes,yes|no,Whether insufficient evidence should permit an abstention output.
+lighting_condition,yes,controlled|localized_glare|low_light|other,Experimental condition.
+background_condition,yes,contrasting|blue_on_blue|foam_assisted|cluttered,Appearance condition; foam is not a spatial boundary.
+annotation_method,yes,manual|sam_assisted_manual_review|synthetic_export,How the proposed annotation was produced.
+review_status,yes,pending|reviewed|disputed|excluded,Ground-truth QA status.
+annotator,yes,free_text,Person who performed or reviewed the annotation.
+notes,no,free_text,Reason for uncertain label or any relevant exception.

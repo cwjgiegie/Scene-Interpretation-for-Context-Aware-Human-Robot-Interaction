@@ -1,0 +1,75 @@
+{
+  "sdk_release": "2.56.5",
+  "python_package": "pyrealsense2==2.56.5.9235",
+  "viewer": "tools/realsense/v2.56.5/Intel.RealSense.Viewer.exe",
+  "device": {
+    "model": "Intel RealSense D435I",
+    "serial": "408322071715",
+    "firmware": "5.17.3.10",
+    "usb": "3.2"
+  },
+  "preferred_streams": {
+    "depth": {
+      "width": 848,
+      "height": 480,
+      "fps": 30,
+      "format": "Z16"
+    },
+    "color": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "format": "RGB8"
+    }
+  },
+  "fallback_streams": {
+    "depth": {
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "format": "Z16"
+    },
+    "color": {
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "format": "RGB8"
+    }
+  },
+  "recording": {
+    "container": "BAG",
+    "filename_mode": "Ask me every time",
+    "default_folder": "data/lab_2026-07-29/02_realsense_pilot/bags",
+    "compression": "Use device defaults",
+    "warmup_minutes": 5,
+    "seconds_per_case": 10,
+    "paired_cases": 18
+  },
+  "frozen_controls": {
+    "visual_preset": "High Density",
+    "apply_visual_preset_last": true,
+    "emitter_enabled": true,
+    "laser_power": 150,
+    "stereo_auto_exposure": true,
+    "stereo_gain": 16,
+    "color_auto_exposure": true,
+    "color_auto_white_balance": true,
+    "motion_module": false,
+    "hole_filling_for_acquisition": false
+  },
+  "viewer_display": {
+    "source": "Intel RealSense D435I Depth",
+    "texture": "Intel RealSense D435I Color",
+    "primary_shading": "Raw Point-Cloud",
+    "secondary_shading": "Flat-Shaded Mesh",
+    "occlusion_invalidation": true,
+    "units": "Metric System",
+    "note": "Viewer post-processing and shading are display aids; BAG analysis will state whether raw or fixed post-processing depth is used."
+  },
+  "notes": [
+    "Use a direct USB 3 port and avoid an unpowered hub.",
+    "Do not update camera firmware before recording unless the device cannot stream.",
+    "Keep the RealSense fixed beside the ZED left lens and keep the object stationary between recordings.",
+    "Freeze exposure, emitter and stream settings after the pilot BAG succeeds."
+  ]
+}

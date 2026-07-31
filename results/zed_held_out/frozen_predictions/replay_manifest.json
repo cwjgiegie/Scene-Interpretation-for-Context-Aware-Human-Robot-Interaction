@@ -1,0 +1,48 @@
+{
+  "schema_version": "lab_2026-07-29_frozen_replay_v1",
+  "started_at_utc": "2026-07-31T01:19:40.310612+00:00",
+  "truth_manifest_sha256": "80eb7b791f77531d0853f4366f4989dfd759c49838d315f2c85ae066d93f0379",
+  "calibration_sha256": "73df4d9f7f55490cb6e8815de5f3949003800f7aae5497b22cbc9100348b5f99",
+  "methods": [
+    "method_b"
+  ],
+  "invocation_methods": [
+    "method_b"
+  ],
+  "completed_method_outputs": [
+    "method_a",
+    "method_b"
+  ],
+  "execution_history": [
+    "Method A completed in the initial combined invocation before its command timeout.",
+    "Method B was then resumed as a separate invocation and completed 60/60 recordings.",
+    "All listed output hashes were computed after both method outputs existed."
+  ],
+  "roles": [
+    "optional_compound_z43_z54",
+    "primary_held_out_42",
+    "supplementary_z55_z60"
+  ],
+  "recordings": 60,
+  "method_a": {
+    "input": "one centre left RGB frame",
+    "depth": false,
+    "temporal_aggregation": false
+  },
+  "method_b": {
+    "version": "V8.4 frozen rules with approved scene calibration",
+    "orientation_policy": "v8_2_red_height_gate",
+    "blue_candidate_policy": "v8_4_dual_fixture_near_board_dark",
+    "boundary_safety_mode": false,
+    "static_sample_every": 10,
+    "dynamic_sample_every": 3
+  },
+  "completed_at_utc": "2026-07-31T01:28:31.897504+00:00",
+  "output_sha256": {
+    "method_a_component_predictions.csv": "0c5519e0601e12a0ef1425cabc97f7269b1b346d9a6e6371aab5132f3a041dda",
+    "method_a_scene_predictions.csv": "4bc2263c35e73cbe014a61d3807b2f6519ddb1b53040ab74b4b53f830ff8e62b",
+    "method_b_component_predictions.csv": "03f374613b998279135f58c1aed662ad816de180558a008d09881a8f0743848b",
+    "method_b_frame_evidence.csv": "3bdaf128a779a65589fdbf454eb3c26d91ca0dea75308ec3637fd58977f26a86",
+    "method_b_scene_predictions.csv": "3dddb16320daaf254a2955530eb21107d02ccd7e5b9c779fdda18dd0687ee20b"
+  }
+}

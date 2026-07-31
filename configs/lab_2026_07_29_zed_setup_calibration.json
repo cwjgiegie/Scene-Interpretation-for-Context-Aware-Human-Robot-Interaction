@@ -1,0 +1,202 @@
+{
+  "schema_version": "lab_2026-07-29_zed_setup_calibration_v1",
+  "prediction_blind": true,
+  "manual_approved": true,
+  "approval_status": "manually_approved_after_overlay_review",
+  "image_width": 1920,
+  "image_height": 1080,
+  "board_physical_width_mm": 420.0,
+  "board_physical_height_mm": 350.0,
+  "board_points_order": [
+    "top_left",
+    "top_right",
+    "bottom_right",
+    "bottom_left"
+  ],
+  "board_points_normalized": [
+    [
+      0.40208333,
+      0.325
+    ],
+    [
+      0.665625,
+      0.30648148
+    ],
+    [
+      0.77916667,
+      0.78148148
+    ],
+    [
+      0.3421875,
+      0.80277778
+    ]
+  ],
+  "board_boundary_polygon_normalized": [
+    [
+      0.77916667,
+      0.78148148
+    ],
+    [
+      0.665625,
+      0.30648148
+    ],
+    [
+      0.40208333,
+      0.325
+    ],
+    [
+      0.3375,
+      0.78518519
+    ],
+    [
+      0.3421875,
+      0.80277778
+    ],
+    [
+      0.77239583,
+      0.79814815
+    ]
+  ],
+  "manual_geometry_refinements": {
+    "top_left_forward_offset_px": 6.0,
+    "reason": "Final user overlay review: board boundary must sit slightly in front of the rear fixed-fixture stroke at TL"
+  },
+  "blue_fixture_polygons_normalized": [
+    {
+      "name": "rear_small_fixed_blue_fixture",
+      "source_annotation": "red_or_magenta",
+      "points": [
+        [
+          0.4046875,
+          0.13796296
+        ],
+        [
+          0.38645833,
+          0.16574074
+        ],
+        [
+          0.38177083,
+          0.21574074
+        ],
+        [
+          0.39583333,
+          0.26203704
+        ],
+        [
+          0.3984375,
+          0.3037037
+        ],
+        [
+          0.40833333,
+          0.31018519
+        ],
+        [
+          0.40833333,
+          0.26111111
+        ],
+        [
+          0.41302083,
+          0.31759259
+        ],
+        [
+          0.43125,
+          0.31851852
+        ],
+        [
+          0.42708333,
+          0.25925926
+        ],
+        [
+          0.43958333,
+          0.30277778
+        ],
+        [
+          0.44635417,
+          0.19259259
+        ],
+        [
+          0.42291667,
+          0.14166667
+        ]
+      ]
+    },
+    {
+      "name": "front_left_large_fixed_blue_fixture",
+      "source_annotation": "green",
+      "points": [
+        [
+          0.26041667,
+          0.58611111
+        ],
+        [
+          0.22916667,
+          0.62777778
+        ],
+        [
+          0.21614583,
+          0.68333333
+        ],
+        [
+          0.240625,
+          0.82407407
+        ],
+        [
+          0.26041667,
+          0.83148148
+        ],
+        [
+          0.26875,
+          0.81111111
+        ],
+        [
+          0.28645833,
+          0.85
+        ],
+        [
+          0.31822917,
+          0.84259259
+        ],
+        [
+          0.3296875,
+          0.76296296
+        ],
+        [
+          0.37708333,
+          0.7462963
+        ],
+        [
+          0.3734375,
+          0.69814815
+        ],
+        [
+          0.34270833,
+          0.7
+        ],
+        [
+          0.33802083,
+          0.64259259
+        ],
+        [
+          0.30989583,
+          0.59444444
+        ]
+      ]
+    }
+  ],
+  "diagnostics": {
+    "changed_pixels": 12607,
+    "yellow_pixels": 7374,
+    "rear_fixture_mark_pixels": 2208,
+    "green_pixels": 3105,
+    "board_area_fraction": 0.17261,
+    "board_boundary_vertices": 6,
+    "front_fixture_vertices": 14
+  },
+  "source_reference": "data\\lab_2026-07-29\\05_manual_review\\zed_setup_calibration\\source_reference.png",
+  "annotated_canvas": "data\\lab_2026-07-29\\05_manual_review\\zed_setup_calibration\\annotate_on_this.png",
+  "source_reference_sha256": "e94f254138492d504aa6fbb148a623eff9712c46ca4c1e044e1e7ed769709924",
+  "annotated_canvas_sha256": "18959a99dc98c39aa01d58d196d7eec303e99dcdc0e533937766c01b6cab5580",
+  "extracted_at_utc": "2026-07-31T00:54:36.671820+00:00",
+  "approved_at_utc": "2026-07-31T00:55:17.084508+00:00",
+  "candidate_path": "data\\lab_2026-07-29\\05_manual_review\\zed_setup_calibration\\calibration_candidate.json"
+}

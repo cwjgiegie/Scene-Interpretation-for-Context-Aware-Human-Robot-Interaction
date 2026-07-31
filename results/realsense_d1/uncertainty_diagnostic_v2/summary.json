@@ -1,0 +1,17 @@
+{
+  "schema_version": "realsense_d1_uncertainty_diagnostic_v1",
+  "status": "post_test_iterative_safety_diagnostic_not_untouched_test",
+  "components": 64,
+  "static_evaluated_components": 60,
+  "deferred_temporal_components": 4,
+  "expected_uncertain_components": 10,
+  "predicted_uncertain_components": 10,
+  "uncertain_precision": 1.0,
+  "uncertain_recall": 1.0,
+  "uncertain_f1": 1.0,
+  "clear_acceptance_rate": 1.0,
+  "static_scope_rejection_rate": 0.16666666666666666,
+  "false_accept_count": 0,
+  "false_reject_count": 0,
+  "scientific_limit": "This iteration follows inspection of v1 diagnostic failures. It is an engineering improvement, not an independent generalisation result."
+}

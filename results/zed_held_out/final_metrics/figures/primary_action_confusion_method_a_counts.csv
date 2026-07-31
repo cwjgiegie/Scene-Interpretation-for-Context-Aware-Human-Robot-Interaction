@@ -1,0 +1,6 @@
+﻿ground_truth\predicted,ready_to_use,flip_required,rotate_or_reposition,reposition_required,inspect_again
+ready_to_use,6,0,0,9,0
+flip_required,4,0,0,2,0
+rotate_or_reposition,2,0,4,0,0
+reposition_required,0,0,0,15,0
+inspect_again,0,0,0,0,0

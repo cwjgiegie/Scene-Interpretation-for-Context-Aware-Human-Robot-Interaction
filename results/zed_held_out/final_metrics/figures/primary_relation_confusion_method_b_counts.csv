@@ -1,0 +1,5 @@
+﻿ground_truth\predicted,inside_full,boundary_overlap,outside,occluded_or_uncertain
+inside_full,24,3,0,0
+boundary_overlap,1,8,0,0
+outside,1,0,5,0
+occluded_or_uncertain,0,0,0,0

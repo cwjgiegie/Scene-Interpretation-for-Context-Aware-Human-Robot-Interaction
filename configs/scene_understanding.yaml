@@ -1,0 +1,44 @@
+scene_understanding:
+  live_2d:
+    model: "models/yolo11n.pt"
+    confidence_threshold: 0.35
+    inference_interval: 3
+    display_width: 960
+    display_height: 540
+    min_pose_visibility: 0.35
+    hand_object_near_px: 110
+    hand_object_reaching_delta_px: 18
+    relation_smoothing_frames: 5
+    object_memory_frames: 8
+    relation_memory_frames: 6
+    event_stable_frames: 4
+    object_match_distance_px: 160
+    reid_history_frames: 150
+    reid_match_distance_px: 220
+    target_classes:
+      - person
+      - bottle
+      - cup
+      - cell phone
+      - mouse
+
+  zed_body:
+    min_body_confidence: 40.0
+    min_valid_3d_keypoints: 12
+    close_distance_m: 1.0
+    medium_distance_m: 2.0
+
+  decisions:
+    no_human_detected: "continue_task"
+    uncertain_human_tracking: "slow_down_or_review"
+    human_close_to_camera: "slow_down"
+    human_moving_in_lab_scene: "monitor_human"
+    human_present_idle: "maintain_safe_state"
+    object_available: "wait_for_human_or_continue"
+    hand_near_object: "monitor_handover_interaction"
+    object_ready_for_handover: "prepare_handover"
+    workspace_occupied: "slow_down"
+
+  notes:
+    - "Distance thresholds are camera-relative placeholders until UR10e workspace calibration is available."
+    - "This config is for Stage 3 semantic scene-state generation, not final robot control."

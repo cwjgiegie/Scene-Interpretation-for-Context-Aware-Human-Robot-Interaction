@@ -1,0 +1,91 @@
+{
+  "schema_version": "realsense_d1_orientation_pilot_protocol_v1",
+  "frozen_at": "2026-07-31",
+  "status": "frozen_before_test_feature_extraction",
+  "scope": "known_inventory_rgbd_orientation_pilot_separate_from_zed_method_b",
+  "objective": "Evaluate whether aligned RealSense RGB-D support-plane height and simple appearance evidence can classify upright, upside_down and on_side LEGO orientations under a fixed camera setup.",
+  "claims_not_made": [
+    "This is not ZED RGB-D fusion.",
+    "This does not replace or improve Method B target-boundary geometry.",
+    "The RealSense board polygon is suitable for candidate restriction and plane fitting but is not certified for precise inside/boundary_overlap/outside scoring.",
+    "The known component colour is supplied by the frozen inventory truth; this pilot does not evaluate open-world object discovery."
+  ],
+  "inputs": {
+    "rgbd_manifest": "data/lab_2026-07-29/realsense_rgbd_middle_v1/realsense_rgbd_middle_manifest.csv",
+    "component_ground_truth": "data/lab_2026-07-29/06_frozen_ground_truth/realsense_component_ground_truth.csv",
+    "recording_ground_truth": "data/lab_2026-07-29/06_frozen_ground_truth/realsense_recording_ground_truth.csv",
+    "board_plane_calibration": "evaluation/realsense_d1_rgbd_pilot_v1/calibration/realsense_board_plane_calibration.json",
+    "development_features": "evaluation/realsense_d1_rgbd_pilot_v1/development_features_v1/component_features.csv",
+    "sha256": {
+      "rgbd_manifest": "4B8BCFCC1C548B17A5D6ABED4B352BB9CD0CCE06D5E1640998D9A7D9A5F15E8B",
+      "component_ground_truth": "267E97AC783504228C060ACE9E8B3FDDC68622C57F96E4E325EF0CF2BC94B416",
+      "recording_ground_truth": "1B1D7C85CA969FA09D9C20F5F966DB216EEF87CE392BE57EA4C4025536C7D871",
+      "board_plane_calibration": "6D3E394C4EA3A9330CC5DEA6C6B06FA1DC7EC98FDCFFF2DA885FA32E35E41F0D",
+      "development_features": "F270BBAD7F8768D7FB92DB68F2700B484C9B3A8F92E4E12191E7BB109E5FC412"
+    }
+  },
+  "split_policy": {
+    "train": "recording ids ending _01",
+    "validation": "recording ids ending _02",
+    "test": "recording ids ending _03",
+    "diagnostic": "recordings outside the three clear-static repetitions and partial/dynamic cases",
+    "test_embargo": "Test RGB-D component features are extracted and evaluated once after this protocol is frozen. No threshold may be changed after test inspection."
+  },
+  "candidate_extraction": {
+    "support_plane_method": "RANSAC plane regression on an inset empty-board polygon",
+    "minimum_height_mm": 6.0,
+    "red_yellow_method": "HSV connected components associated by nearest distance to the calibrated board polygon",
+    "blue_method": "support-plane height mask minus empty-board static structures and dilated red/yellow masks",
+    "association_condition": "known inventory colour"
+  },
+  "orientation_rules": {
+    "derivation": "Midpoints between nearest train-only class extrema in interpretable physical features.",
+    "blue": {
+      "rule_order": [
+        "height_p95_mm < 27.022301 => on_side",
+        "height_p95_mm > 42.770073 => upside_down",
+        "otherwise => upright"
+      ]
+    },
+    "red": {
+      "rule_order": [
+        "height_p95_mm > 29.827385 => on_side",
+        "dark_ratio_within_mask < 0.056500 => upside_down",
+        "otherwise => upright"
+      ]
+    },
+    "yellow": {
+      "rule_order": [
+        "height_p95_mm > 27.047649 => on_side",
+        "dark_ratio_within_mask < 0.220500 => upside_down",
+        "otherwise => upright"
+      ]
+    }
+  },
+  "primary_evaluation": {
+    "population": "clear, static components with an applicable target relation",
+    "labels": [
+      "upright",
+      "upside_down",
+      "on_side"
+    ],
+    "metrics": [
+      "candidate coverage",
+      "orientation accuracy with missed candidates counted wrong",
+      "per-class precision, recall and F1",
+      "macro F1",
+      "confusion matrix"
+    ]
+  },
+  "decision_gate": {
+    "minimum_test_candidate_coverage": 0.9,
+    "minimum_test_orientation_accuracy": 0.8,
+    "minimum_test_orientation_macro_f1": 0.75,
+    "interpretation": "Exploratory gate on a small fixed pilot. Passing supports the feasibility of interpretable RealSense RGB-D orientation evidence, not deployment-level generalisation."
+  },
+  "completion_definition": {
+    "pass": "The frozen one-shot test meets all three decision-gate thresholds and all artifacts, predictions, metrics, confusion matrix, hashes and failures are saved.",
+    "reject": "Any failed threshold is reported without post-test tuning; the rejected approach remains valid experimental evidence.",
+    "project_level": "RealSense results remain a separate sensor pilot and are compared conceptually with, but not merged into, frozen ZED Method A/B scores."
+  }
+}

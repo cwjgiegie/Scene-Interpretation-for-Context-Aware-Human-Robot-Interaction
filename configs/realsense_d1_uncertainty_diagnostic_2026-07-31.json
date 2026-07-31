@@ -1,0 +1,41 @@
+{
+  "schema_version": "realsense_d1_uncertainty_diagnostic_protocol_v1",
+  "created_at": "2026-07-31",
+  "status": "post_test_safety_diagnostic_not_untouched_test",
+  "objective": "Check whether simple evidence-quality rules reject visibly partial, interacting or transition frames instead of forcing an orientation decision.",
+  "scientific_limit": "This rule was defined after the primary frozen orientation test. Its results are diagnostic and must not be reported as an independent generalisation result.",
+  "rules": {
+    "candidate_absent": "reject",
+    "area_bounds_px": {
+      "derivation": "0.5 times the train-only clear minimum to 1.5 times the train-only clear maximum for each known component colour.",
+      "red": [
+        1958.0,
+        24636.0
+      ],
+      "yellow": [
+        1575.5,
+        6264.0
+      ],
+      "blue": [
+        614.5,
+        8514.0
+      ]
+    },
+    "multi_object_minimum_gap_px": {
+      "threshold": 46.50357,
+      "derivation": "Midpoint between the train clear-separated recording minimum gap (92.05214 px) and train partial-overlap recording minimum gap (0.95500 px).",
+      "action": "Reject every component in the interacting group when any pair of candidate masks is closer than the threshold."
+    }
+  },
+  "reference_labels": {
+    "expected_uncertain": "visibility is not clear OR target_relation is not_applicable",
+    "expected_accepted": "visibility is clear AND target_relation is applicable"
+  },
+  "metrics": [
+    "uncertain precision",
+    "uncertain recall",
+    "uncertain F1",
+    "clear acceptance rate",
+    "overall rejection rate"
+  ]
+}

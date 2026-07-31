@@ -1,0 +1,8 @@
+{
+  "schema_version": "c1_training_snapshot_v1",
+  "created_utc": "2026-07-31T15:14:09.460241+00:00",
+  "protocol_path": "config/c1_yolo_seg_pilot_frozen_2026-07-31.json",
+  "protocol_sha256": "A16AF026E4315F1D37DA836A84CEE5DEA9454CD0388ADA1FED14C7778B80D0AB",
+  "dataset_hashes_verified": true,
+  "test_split_opened": false
+}

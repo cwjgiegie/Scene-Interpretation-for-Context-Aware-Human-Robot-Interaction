@@ -1,0 +1,37 @@
+{
+  "schema_version": "lab_2026-07-29_frozen_ground_truth_v1",
+  "created_at_utc": "2026-07-31T01:12:03.997635+00:00",
+  "prediction_blind": true,
+  "truth_gate_status": "ready",
+  "review_root": "D:\\fyp_project\\data\\lab_2026-07-29\\05_manual_review",
+  "source_table_sha256": {
+    "zed_recording_review.csv": "f46d720569a639186eec91770cffa5c0afdbfc561cc2e9a30f939f69851d683f",
+    "zed_component_truth_review.csv": "a3247d167d56497a78887a6e6a498c25202775b2601197c0ed2e9a6b6c966bf2",
+    "realsense_recording_review.csv": "bec77ad0e556a82f7fd07650bb144afa3932dfb5b76b87eb9b500085837ce5cc",
+    "realsense_component_truth_review.csv": "8fcb025b56f60377d2d221f331bc0605abe689ab0dcc13eba09e83e8dfd91b35"
+  },
+  "approved_calibration": "D:\\fyp_project\\config\\lab_2026_07_29_zed_setup_calibration.json",
+  "approved_calibration_sha256": "73df4d9f7f55490cb6e8815de5f3949003800f7aae5497b22cbc9100348b5f99",
+  "counts": {
+    "zed_recordings": 60,
+    "zed_components": 63,
+    "zed_accepted_recordings": 60,
+    "zed_accepted_components": 63,
+    "realsense_recordings": 55,
+    "realsense_components": 64,
+    "realsense_accepted_recordings": 55,
+    "realsense_accepted_components": 64
+  },
+  "output_sha256": {
+    "zed_recording_ground_truth.csv": "32fa67a8a448e733bdfd0b7451ffcf37692e8fa66a527ec5969f8f9582568887",
+    "zed_component_ground_truth.csv": "2b9226b62cfe7722d6df28678f1023e07d30600bde1087b84deac5f9c94bd22c",
+    "realsense_recording_ground_truth.csv": "1b1d7c85ca969fa09d9c20f5f966db216eef87ce392be57ea4c4025536c7d871",
+    "realsense_component_ground_truth.csv": "267e97ac783504228c060ace9e8b3fddc68622c57f96e4e325ef0cf2bc94b416"
+  },
+  "evaluation_partition_policy": {
+    "primary_held_out": "primary score",
+    "optional_and_supplementary": "reported separately",
+    "rejected_or_uncertain_recordings": "excluded with reason retained",
+    "realsense": "sensor-quality study; not ZED fusion"
+  }
+}

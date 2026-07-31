@@ -1,0 +1,7 @@
+recording_id,window,start_s,end_s,expected_relation,expected_orientation,expect_uncertain,sampled_frames,relation_correct,relation_accuracy,orientation_correct,orientation_accuracy,uncertain_or_rejected_frames,uncertain_or_rejection_rate,expected_outcome_accuracy,three_sample_confirmed_at_s,three_sample_confirmation_latency_s
+Z59,outside_stable,0.0,5.0,outside,upright,False,25,25,1.0,25,1.0,0,0.0,,0.4,0.4
+Z59,overlap_stable,8.0,14.0,boundary_overlap,upright,False,30,30,1.0,29,0.966667,0,0.0,,8.4,0.4
+Z59,inside_stable,16.0,21.67,inside_full,upright,False,28,28,1.0,26,0.928571,0,0.0,,16.4,0.4
+Z60,visible_before,0.0,5.0,inside_full,upright,False,25,25,1.0,25,1.0,0,0.0,,0.4,0.4
+Z60,occluded,6.0,8.0,,,True,11,,,,,0,0.0,0.0,,
+Z60,recovered,10.0,13.53,inside_full,upright,False,18,18,1.0,18,1.0,0,0.0,,10.4,0.4

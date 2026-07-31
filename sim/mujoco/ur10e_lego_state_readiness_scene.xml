@@ -1,0 +1,80 @@
+<mujoco model="ur10e_lego_state_readiness_scene">
+  <include file="ur10e_local_assets.xml"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.1 0.1 0.1" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="135" elevation="-25"/>
+  </visual>
+
+  <asset>
+    <texture
+      type="skybox"
+      builtin="gradient"
+      rgb1="0.3 0.5 0.7"
+      rgb2="0 0 0"
+      width="512"
+      height="3072"/>
+    <texture
+      type="2d"
+      name="groundplane"
+      builtin="checker"
+      mark="edge"
+      rgb1="0.2 0.3 0.4"
+      rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8"
+      width="300"
+      height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <light name="workspace_light" pos="0.8 -1.0 1.8" dir="-0.2 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <body name="worktable" pos="0.55 0 0.38">
+      <geom name="worktable_top" type="box" size="0.48 0.36 0.04" rgba="0.08 0.08 0.08 1"/>
+      <geom name="worktable_front" type="box" pos="0 -0.36 -0.18" size="0.48 0.02 0.18" rgba="0.92 0.92 0.86 1"/>
+    </body>
+
+    <body name="target_assembly_area" pos="0.55 0 0.425">
+      <geom
+        name="target_area_marker"
+        type="box"
+        size="0.22 0.16 0.004"
+        rgba="0.1 0.7 1.0 0.28"
+        contype="0"
+        conaffinity="0"/>
+    </body>
+
+    <body name="brick_upright" pos="0.43 -0.10 0.452">
+      <geom name="brick_upright_geom" type="box" size="0.06 0.03 0.012" rgba="0.9 0.05 0.05 1"/>
+    </body>
+
+    <body name="brick_upside_down" pos="0.58 -0.10 0.452" quat="0 1 0 0">
+      <geom name="brick_upside_down_geom" type="box" size="0.06 0.03 0.012" rgba="0.95 0.55 0.05 1"/>
+    </body>
+
+    <body name="brick_on_side" pos="0.43 0.12 0.50" quat="0.7071068 0 0.7071068 0">
+      <geom name="brick_on_side_geom" type="box" size="0.06 0.03 0.012" rgba="0.15 0.45 0.9 1"/>
+    </body>
+
+    <body name="brick_outside_target" pos="0.88 0.12 0.452">
+      <geom name="brick_outside_target_geom" type="box" size="0.06 0.03 0.012" rgba="0.2 0.75 0.25 1"/>
+    </body>
+
+    <!--
+      Hidden controlled-dataset probe. Top studs and dark underside markers make
+      upright and upside-down states visually distinguishable in RGB renders.
+    -->
+    <body name="brick_probe" pos="10 10 10">
+      <geom name="brick_probe_body" type="box" size="0.06 0.03 0.012" rgba="0.9 0.08 0.08 1"/>
+      <geom name="brick_probe_stud_1" type="cylinder" pos="-0.03 -0.015 0.016" size="0.008 0.004" rgba="1 0.22 0.16 1"/>
+      <geom name="brick_probe_stud_2" type="cylinder" pos="0.03 -0.015 0.016" size="0.008 0.004" rgba="1 0.22 0.16 1"/>
+      <geom name="brick_probe_stud_3" type="cylinder" pos="-0.03 0.015 0.016" size="0.008 0.004" rgba="1 0.22 0.16 1"/>
+      <geom name="brick_probe_stud_4" type="cylinder" pos="0.03 0.015 0.016" size="0.008 0.004" rgba="1 0.22 0.16 1"/>
+      <geom name="brick_probe_underside_1" type="cylinder" pos="-0.025 0 -0.016" size="0.011 0.004" rgba="0.22 0.03 0.03 1"/>
+      <geom name="brick_probe_underside_2" type="cylinder" pos="0.025 0 -0.016" size="0.011 0.004" rgba="0.22 0.03 0.03 1"/>
+    </body>
+  </worldbody>
+</mujoco>

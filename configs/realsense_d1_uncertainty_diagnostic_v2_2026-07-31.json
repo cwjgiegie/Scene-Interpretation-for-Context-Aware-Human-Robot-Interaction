@@ -1,0 +1,47 @@
+{
+  "schema_version": "realsense_d1_uncertainty_diagnostic_protocol_v2",
+  "created_at": "2026-07-31",
+  "status": "post_test_iterative_safety_diagnostic_not_untouched_test",
+  "objective": "Reject static partial/interacting RGB-D evidence without falsely rejecting clear objects merely because image scale changes with board position.",
+  "scientific_limit": "This iteration follows inspection of v1 diagnostic failures. It is an engineering improvement, not an independent generalisation result.",
+  "rules": {
+    "candidate_absent": "reject",
+    "area_bounds_px": {
+      "derivation": "A deliberately broad global plausibility range: 0.5 times the train-only clear global minimum to 1.5 times the train-only clear global maximum. The same bounds are used for every colour to reduce perspective-position sensitivity.",
+      "red": [
+        614.5,
+        24636.0
+      ],
+      "yellow": [
+        614.5,
+        24636.0
+      ],
+      "blue": [
+        614.5,
+        24636.0
+      ]
+    },
+    "multi_object_minimum_gap_px": {
+      "threshold": 46.50357,
+      "derivation": "Midpoint between the train clear-separated recording minimum gap (92.05214 px) and train partial-overlap recording minimum gap (0.95500 px).",
+      "action": "Reject every component in the interacting group when any pair of candidate masks is closer than the threshold."
+    }
+  },
+  "evaluation_scope": {
+    "exclude_target_relation_not_applicable_from_static_metrics": true,
+    "reason": "Dynamic transition recordings require temporal evidence and cannot be judged fairly from one middle frame."
+  },
+  "reference_labels": {
+    "expected_uncertain": "Within the static scope, visibility is not clear.",
+    "expected_accepted": "Within the static scope, visibility is clear.",
+    "deferred_temporal": "target_relation is not_applicable"
+  },
+  "metrics": [
+    "uncertain precision",
+    "uncertain recall",
+    "uncertain F1",
+    "clear acceptance rate",
+    "static-scope rejection rate",
+    "deferred temporal component count"
+  ]
+}

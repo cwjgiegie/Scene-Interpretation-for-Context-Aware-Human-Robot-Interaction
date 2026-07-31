@@ -1,0 +1,15 @@
+workspace:
+  danger_zone:
+    x1_ratio: 0.62
+    y1_ratio: 0.38
+    x2_ratio: 0.95
+    y2_ratio: 0.90
+  warning_margin_px: 120
+
+decisions:
+  unsafe:
+    action: "stop"
+  warning:
+    action: "slow_down"
+  safe:
+    action: "continue"

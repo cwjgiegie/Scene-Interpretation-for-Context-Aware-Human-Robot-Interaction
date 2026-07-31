@@ -1,0 +1,6 @@
+﻿split,sample_id,prediction_index,predicted_class,confidence,matched_at_mask_iou_0_5,scoring_status
+test,P013,0,red_brick,0.565825,True,matched_scored
+test,P044,0,yellow_brick,0.826703,True,matched_scored
+test,P044,1,red_brick,0.715146,False,unmatched_unscored_partial_annotation
+test,P044,2,red_brick,0.618499,False,unmatched_unscored_partial_annotation
+test,P044,3,red_brick,0.365195,True,matched_scored

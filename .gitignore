@@ -1,0 +1,29 @@
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.env
+
+# Vendor and raw sensor artefacts
+*.svo
+*.svo2
+*.bag
+*.whl
+raw_data/
+data/
+
+# Training outputs and large weights
+runs/
+models/
+*.pt
+
+# Local regenerated outputs
+reproduced/
+tmp/
+Thumbs.db
+.DS_Store

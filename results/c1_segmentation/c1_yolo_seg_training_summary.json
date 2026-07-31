@@ -1,0 +1,26 @@
+{
+  "schema_version": "c1_yolo_seg_training_summary_v1",
+  "status": "training_complete_test_still_embargoed",
+  "completed_utc": "2026-07-31T15:20:01.704824+00:00",
+  "protocol_sha256": "A16AF026E4315F1D37DA836A84CEE5DEA9454CD0388ADA1FED14C7778B80D0AB",
+  "test_split_opened": false,
+  "save_dir": "evaluation/c1_yolo_seg_pilot_v1/seed_20260731",
+  "best_weights_sha256": "9E82835F0A45F8744C6CBCE53DF19DB567D23C82E37F2D871DC4A3370AF9B303",
+  "last_weights_sha256": "A6A62C034650D88E556D5CE67DF5CA95A5ABB1F33D915851986A62EDB3F37953",
+  "validation_metrics": {
+    "metrics/precision(B)": 0.8885112128849002,
+    "metrics/recall(B)": 1.0,
+    "metrics/mAP50(B)": 0.995,
+    "metrics/mAP50-95(B)": 0.84575,
+    "metrics/precision(M)": 0.8885112128849002,
+    "metrics/recall(M)": 1.0,
+    "metrics/mAP50(M)": 0.995,
+    "metrics/mAP50-95(M)": 0.7020277777777777,
+    "fitness": 1.5477777777777777
+  },
+  "limitations": [
+    "Validation contains only two upright objects.",
+    "Validation metrics are pilot diagnostics, not final accuracy claims.",
+    "Segmentation predicts object masks and identity, not orientation by itself."
+  ]
+}

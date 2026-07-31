@@ -1,0 +1,138 @@
+{
+  "freeze_id": "method_b_v2_real_zed_2026-07-18",
+  "status": "frozen_for_held_out_validation",
+  "frozen_on": "2026-07-18",
+  "source": {
+    "script": "src/analyze_method_b_v2_real_zed.py",
+    "git_head_short": "1976d5a",
+    "script_sha256": "9D5E09BD6F994A86128BC08FC51529C7DF8E03CB41CF3FD57FDA3670239DA154"
+  },
+  "development_dataset": {
+    "part2_svo2_dir": "data/lab_2026-07-14/part2_lego_states/svo2",
+    "part3_svo2_dir": "data/lab_2026-07-14/part3_random_scenes/svo2",
+    "runs": 25,
+    "frame_evidence_rows_including_header": 1087,
+    "component_prediction_rows_including_header": 52,
+    "scene_prediction_rows_including_header": 26,
+    "scope_note": "These recordings were used to define and refine the Method B v2 evidence rules, so the reported metrics are development-set feasibility results."
+  },
+  "runtime": {
+    "python": ".venv-zed/Scripts/python.exe",
+    "command": ".venv-zed/Scripts/python.exe src/analyze_method_b_v2_real_zed.py --sample-every 5 --output-dir evaluation/lab_2026-07-14/method_b_v2_real_zed",
+    "sample_every": 5,
+    "zed_depth_mode": "NEURAL",
+    "coordinate_units": "METER",
+    "coordinate_system": "RIGHT_HANDED_Y_UP",
+    "depth_minimum_distance_m": 0.2,
+    "depth_maximum_distance_m": 5.0
+  },
+  "target_and_segmentation_rules": {
+    "target_region": "visible blue baseplate convex hull inside the coarse board search gate",
+    "not_target": "black foam pad is a lighting/segmentation aid only",
+    "blue_baseplate_left_exclusion_fraction": 0.40,
+    "precise_board_min_contour_fraction_of_coarse": 0.30,
+    "precise_board_area_fraction_range_of_coarse": [0.45, 1.05],
+    "expanded_search_dilation_px": 181,
+    "expanded_search_top_crop_fraction": 0.20,
+    "target_footprint_dilation_px": 7,
+    "inside_full_min_target_fraction": 0.92,
+    "boundary_overlap_min_target_fraction": 0.20,
+    "outside_max_target_fraction_exclusive": 0.20
+  },
+  "colour_hsv_thresholds": {
+    "red": {
+      "hue_condition": "H <= 12 or H >= 170",
+      "saturation_min": 90,
+      "value_min": 55
+    },
+    "yellow": {
+      "hue_min": 16,
+      "hue_max": 42,
+      "saturation_min": 75,
+      "value_min": 65
+    },
+    "blue": {
+      "hue_min": 94,
+      "hue_max": 132,
+      "saturation_min": 75,
+      "value_min": 40
+    }
+  },
+  "candidate_filters": {
+    "expected_area_px": {
+      "red": [350.0, 6500.0, 1900.0],
+      "yellow": [160.0, 3500.0, 850.0],
+      "blue": [120.0, 2500.0, 900.0]
+    },
+    "min_bbox_width_px": 7,
+    "min_bbox_height_px": 7,
+    "max_bbox_width_fraction_of_image": 0.24,
+    "max_bbox_height_fraction_of_image": 0.40,
+    "min_fill_ratio": 0.18,
+    "blue_low_height_penalty_threshold_mm": 5.0,
+    "blue_large_area_penalty_threshold_px": 2100
+  },
+  "orientation_rules": {
+    "red": {
+      "stacked_top_upright_h_over_w_max": 0.90,
+      "on_side_h_over_w_min": 1.35,
+      "on_side_height_p95_min_mm_when_not_stacked": 145.0,
+      "upside_down_cavity_count_min": 2,
+      "upside_down_cavity_ratio_min": 0.12,
+      "upside_down_height_p95_min_mm": 70.0,
+      "upright_edge_density_confidence_split": 0.04
+    },
+    "yellow": {
+      "stacked_top_upright_h_over_w_max": 0.90,
+      "on_side_aspect_min": 1.28,
+      "on_side_height_p95_min_mm": 72.0,
+      "upside_down_policy": "do not claim upside_down from weak yellow cavity contrast in v2"
+    },
+    "blue": {
+      "on_side_aspect_min": 1.42,
+      "upside_down_cavity_count_min": 3,
+      "upside_down_aspect_max": 1.30,
+      "upside_down_height_p95_max_mm": 115.0,
+      "upside_down_largest_cavity_ratio_min": 0.075,
+      "upright_cavity_count_min": 3,
+      "single_cavity_upside_down_largest_cavity_ratio_min": 0.12,
+      "upright_edge_density_min": 0.055
+    },
+    "severe_occlusion_policy": "return intermediate_or_uncertain instead of guessing hidden orientation"
+  },
+  "temporal_and_scene_rules": {
+    "component_present_min_visibility_ratio": 0.35,
+    "severe_occlusion_orientation_confidence_cap": 0.48,
+    "stacked_top_red_yellow_upright_confidence_range": [0.68, 0.78],
+    "low_visibility_scene_confidence_threshold": 0.58,
+    "close_pair_distance_px": 72.0,
+    "close_pair_bbox_overlap_min": 0.15,
+    "strong_stack_distance_px": 42.0,
+    "strong_stack_bbox_overlap_min": 0.28,
+    "component_action_priority": [
+      "outside/boundary/spatial_uncertain -> reposition_required",
+      "upside_down -> flip_required",
+      "on_side -> rotate_or_reposition",
+      "upright -> ready_to_use",
+      "otherwise -> inspect_again"
+    ]
+  },
+  "frozen_development_results": {
+    "component_orientation_accuracy": 0.760,
+    "component_orientation_macro_f1": 0.6674,
+    "component_target_relation_accuracy": 0.900,
+    "component_target_relation_macro_f1": 0.6975,
+    "component_action_accuracy": 0.7451,
+    "component_action_macro_f1": 0.6906,
+    "exact_scene_state_accuracy": 0.560,
+    "exact_scene_state_macro_f1": 0.4491,
+    "exact_scene_action_accuracy": 0.760,
+    "exact_scene_action_macro_f1": 0.7476,
+    "legacy_part3_target_relation_accuracy": {
+      "method_a": 0.700,
+      "old_method_b": 0.700,
+      "method_b_v2": 0.8621
+    }
+  },
+  "held_out_validation_rule": "For the next new recordings, run this frozen script/config without threshold or rule changes before calculating held-out metrics. If new failures require tuning, create Method B v3 and preserve v2 results unchanged."
+}

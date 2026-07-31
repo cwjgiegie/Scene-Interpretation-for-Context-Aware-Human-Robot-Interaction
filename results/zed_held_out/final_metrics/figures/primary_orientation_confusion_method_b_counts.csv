@@ -1,0 +1,5 @@
+﻿ground_truth\predicted,upright,upside_down,on_side,occluded_or_uncertain
+upright,25,2,3,0
+upside_down,6,0,0,0
+on_side,3,0,3,0
+occluded_or_uncertain,0,0,0,0

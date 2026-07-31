@@ -1,0 +1,100 @@
+{
+  "schema_version": "c1_yolo_seg_pilot_protocol_v1",
+  "frozen_at": "2026-07-31",
+  "status": "frozen_before_training",
+  "scope": "small_sample_feasibility_pilot_not_formal_final_benchmark",
+  "objective": "Learn reviewed LEGO instance masks and object identity without replacing Method B geometry or claiming orientation recognition by segmentation alone.",
+  "dataset": {
+    "yaml": "data/lab_2026-07-21/boundary_development/annotation_pilot/c1_yolo_seg_pilot_v2/c1_pilot_data.yaml",
+    "manifest": "data/lab_2026-07-21/boundary_development/annotation_pilot/c1_yolo_seg_pilot_v2/c1_pilot_manifest.csv",
+    "summary": "data/lab_2026-07-21/boundary_development/annotation_pilot/c1_yolo_seg_pilot_v2/c1_pilot_dataset_summary.json",
+    "audit": "data/lab_2026-07-21/boundary_development/annotation_pilot/c1_yolo_seg_pilot_v2/audit/dataset_audit_summary.json",
+    "sha256": {
+      "yaml": "BDA02273EDF8E6B5C1A7242CD3155DB0BFC87A94CB6BA0F5E14597BDA4701983",
+      "manifest": "B846A2642E79BF5C189E84D0FB5C0925D424A2DE1B018DE4C560BF792EBE17E4",
+      "summary": "09D490DF1158A08D67B00CCFA1A75F6DAF5BEFF6D9D4ED9BCDDE74EF9ECC3F65",
+      "audit": "C8B62C7D8301A389B79DCC0C210FED4F786A7242187889B6F49DFDEC0F862E6B"
+    },
+    "images": {
+      "train": 17,
+      "validation": 2,
+      "test": 2
+    },
+    "objects": {
+      "train": 22,
+      "validation": 2,
+      "test": 4
+    },
+    "recording_family_leakage": [],
+    "test_embargo": "The test split must not be passed to YOLO train/validation or used for threshold and hyperparameter selection. It is opened once after weights and inference thresholds are frozen."
+  },
+  "software": {
+    "ultralytics": "8.4.60",
+    "torch": "2.12.0+cpu",
+    "device": "cpu"
+  },
+  "model": {
+    "architecture": "YOLO11n-seg",
+    "initial_weights": "models/yolo11n-seg.pt",
+    "initial_weights_sha256": "55ED65C56C91713D23E8402371C6C49A6FD84F257F7DCE452E8D70E41DCBE152",
+    "classes": [
+      "red_brick",
+      "yellow_brick",
+      "blue_cylinder"
+    ]
+  },
+  "training": {
+    "seed": 20260731,
+    "deterministic": true,
+    "epochs": 80,
+    "patience": 20,
+    "image_size": 640,
+    "batch": 4,
+    "workers": 0,
+    "optimizer": "AdamW",
+    "initial_learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "cosine_learning_rate": true,
+    "freeze_layers": 10,
+    "augmentations": {
+      "hsv_h": 0.0,
+      "hsv_s": 0.1,
+      "hsv_v": 0.2,
+      "degrees": 10.0,
+      "translate": 0.05,
+      "scale": 0.2,
+      "horizontal_flip_probability": 0.5,
+      "vertical_flip_probability": 0.0,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "copy_paste": 0.0
+    },
+    "output_project": "evaluation/c1_yolo_seg_pilot_v1",
+    "run_name": "seed_20260731"
+  },
+  "frozen_inference": {
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.7,
+    "maximum_detections": 20
+  },
+  "decision_gates": {
+    "c1a_segmentation_pilot": {
+      "minimum_test_object_recall": 0.75,
+      "minimum_test_class_accuracy_on_matched_objects": 0.75,
+      "minimum_test_mean_mask_iou_on_matched_objects": 0.7,
+      "interpretation": "Exploratory gate only because the frozen test contains four objects. Passing does not establish population-level accuracy."
+    },
+    "future_end_to_end_promotion_over_method_b": {
+      "orientation_macro_f1_absolute_gain": 0.05,
+      "exact_agreement_must_not_decrease": true,
+      "maximum_target_relation_accuracy_loss": 0.02,
+      "minimum_occlusion_uncertain_recall": 0.8,
+      "interpretation": "Requires genuinely untouched future data. The current pilot alone cannot satisfy this formal system-level gate."
+    }
+  },
+  "completion_definition": {
+    "engineering": "Audited immutable inputs, reproducible command, saved weights, metrics, overlays, hashes and failure table.",
+    "scientific": "Report pass or rejection against the predeclared gates without changing them after viewing test results.",
+    "project": "Integrate Method A, Method B, C1 pilot, MuJoCo and RealSense evidence with limitations; a well-evidenced rejected C1 is still a valid result."
+  }
+}

@@ -1,0 +1,44 @@
+<mujoco model="lego_state_readiness_scene">
+  <compiler angle="degree"/>
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <light name="main_light" pos="0 -1 2" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="2 2 0.02" rgba="0.85 0.85 0.85 1"/>
+
+    <body name="table" pos="0 0 0.4">
+      <geom name="table_top" type="box" size="0.75 0.45 0.04" rgba="0.08 0.08 0.08 1"/>
+    </body>
+
+    <body name="target_assembly_area" pos="0 0 0.445">
+      <geom
+        name="target_area_marker"
+        type="box"
+        size="0.25 0.18 0.004"
+        rgba="0.1 0.7 1.0 0.25"
+        contype="0"
+        conaffinity="0"/>
+    </body>
+
+    <body name="ur10e_context_base" pos="-0.48 0 0.49">
+      <geom name="ur10e_base_marker" type="cylinder" size="0.08 0.05" rgba="0.55 0.55 0.55 1"/>
+      <geom name="ur10e_arm_marker" type="capsule" fromto="0 0 0.05 0.2 0 0.35" size="0.035" rgba="0.75 0.75 0.75 1"/>
+    </body>
+
+    <body name="brick_upright" pos="-0.12 -0.12 0.452">
+      <geom name="brick_upright_geom" type="box" size="0.06 0.03 0.012" rgba="0.9 0.05 0.05 1"/>
+    </body>
+
+    <body name="brick_upside_down" pos="0.08 -0.12 0.452" quat="0 1 0 0">
+      <geom name="brick_upside_down_geom" type="box" size="0.06 0.03 0.012" rgba="0.95 0.55 0.05 1"/>
+    </body>
+
+    <body name="brick_on_side" pos="-0.12 0.12 0.50" quat="0.7071068 0 0.7071068 0">
+      <geom name="brick_on_side_geom" type="box" size="0.06 0.03 0.012" rgba="0.15 0.45 0.9 1"/>
+    </body>
+
+    <body name="brick_outside_target" pos="0.48 0.12 0.452">
+      <geom name="brick_outside_target_geom" type="box" size="0.06 0.03 0.012" rgba="0.2 0.75 0.25 1"/>
+    </body>
+  </worldbody>
+</mujoco>
