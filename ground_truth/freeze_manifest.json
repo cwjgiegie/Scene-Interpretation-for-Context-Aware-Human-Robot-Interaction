@@ -3,14 +3,14 @@
   "created_at_utc": "2026-07-31T01:12:03.997635+00:00",
   "prediction_blind": true,
   "truth_gate_status": "ready",
-  "review_root": "D:\\fyp_project\\data\\lab_2026-07-29\\05_manual_review",
+  "review_root": "private manual-review archive (not published)",
   "source_table_sha256": {
     "zed_recording_review.csv": "f46d720569a639186eec91770cffa5c0afdbfc561cc2e9a30f939f69851d683f",
     "zed_component_truth_review.csv": "a3247d167d56497a78887a6e6a498c25202775b2601197c0ed2e9a6b6c966bf2",
     "realsense_recording_review.csv": "bec77ad0e556a82f7fd07650bb144afa3932dfb5b76b87eb9b500085837ce5cc",
     "realsense_component_truth_review.csv": "8fcb025b56f60377d2d221f331bc0605abe689ab0dcc13eba09e83e8dfd91b35"
   },
-  "approved_calibration": "D:\\fyp_project\\config\\lab_2026_07_29_zed_setup_calibration.json",
+  "approved_calibration": "configs/lab_2026_07_29_zed_setup_calibration.json",
   "approved_calibration_sha256": "73df4d9f7f55490cb6e8815de5f3949003800f7aae5497b22cbc9100348b5f99",
   "counts": {
     "zed_recordings": 60,
