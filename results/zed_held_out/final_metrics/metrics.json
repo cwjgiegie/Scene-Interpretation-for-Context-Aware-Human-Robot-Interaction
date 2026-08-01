@@ -1,7 +1,7 @@
 {
   "schema_version": "lab_2026-07-29_metrics_v1",
   "generated_at_utc": "2026-07-31T01:38:56.317789+00:00",
-  "truth_file": "D:\\fyp_project\\data\\lab_2026-07-29\\06_frozen_ground_truth\\zed_component_ground_truth.csv",
+  "truth_file": "ground_truth/zed_component_ground_truth.csv",
   "partition_policy": {
     "primary_held_out": [
       "primary_held_out_42"
@@ -379,7 +379,7 @@
         }
       },
       "diagnostics": {
-        "prediction_file": "D:\\fyp_project\\evaluation\\lab_2026-07-29\\frozen_replay\\method_a_component_predictions.csv",
+        "prediction_file": "results/zed_held_out/frozen_predictions/method_a_component_predictions.csv",
         "prediction_rows": 63,
         "eligible_truth_rows": 63,
         "extra_prediction_keys_not_in_accepted_truth": [],
@@ -746,7 +746,7 @@
         }
       },
       "diagnostics": {
-        "prediction_file": "D:\\fyp_project\\evaluation\\lab_2026-07-29\\frozen_replay\\method_b_component_predictions.csv",
+        "prediction_file": "results/zed_held_out/frozen_predictions/method_b_component_predictions.csv",
         "prediction_rows": 63,
         "eligible_truth_rows": 63,
         "extra_prediction_keys_not_in_accepted_truth": [],

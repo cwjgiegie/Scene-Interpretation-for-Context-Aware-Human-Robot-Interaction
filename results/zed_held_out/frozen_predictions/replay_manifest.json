@@ -1,7 +1,8 @@
 {
   "schema_version": "lab_2026-07-29_frozen_replay_v1",
   "started_at_utc": "2026-07-31T01:19:40.310612+00:00",
-  "truth_manifest_sha256": "80eb7b791f77531d0853f4366f4989dfd759c49838d315f2c85ae066d93f0379",
+  "private_truth_manifest_sha256": "80eb7b791f77531d0853f4366f4989dfd759c49838d315f2c85ae066d93f0379",
+  "public_manifest_note": "The published freeze manifest redacts private workstation paths; source-table and output hashes are unchanged.",
   "calibration_sha256": "73df4d9f7f55490cb6e8815de5f3949003800f7aae5497b22cbc9100348b5f99",
   "methods": [
     "method_b"

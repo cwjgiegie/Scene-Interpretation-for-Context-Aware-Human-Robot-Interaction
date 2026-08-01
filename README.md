@@ -1,5 +1,7 @@
 # Scene Interpretation for Context-Aware Human-Robot Interaction
 
+[![Public evidence validation](https://github.com/cwjgiegie/Scene-Interpretation-for-Context-Aware-Human-Robot-Interaction/actions/workflows/ci.yml/badge.svg)](https://github.com/cwjgiegie/Scene-Interpretation-for-Context-Aware-Human-Robot-Interaction/actions/workflows/ci.yml)
+
 An MSc robotics/computer-vision project that converts RGB/RGB-D observations of
 a small known LEGO set into an object-centric scene state and an explainable
 robot recommendation:
@@ -14,6 +16,11 @@ visually ambiguous tabletop scene before attempting pick-and-place?** It
 combines simulation, rule-based computer vision, physical geometry, temporal
 confirmation, a small supervised segmentation pilot, and frozen laboratory
 evaluation.
+
+**Project status:** the agreed MSc engineering and experimental evidence scope
+is complete. Final report writing and submission remain separate assessment
+tasks; production deployment and open-world generalisation are outside the
+validated scope.
 
 ![Method B boundary-overlap example](docs/assets/method_b_boundary_overlap.png)
 
@@ -126,6 +133,7 @@ docs/            architecture, methodology, evidence reports and micro-reports
 
 Start with:
 
+- [Completion, evidence and CV guide](docs/PROJECT_COMPLETION_AND_PORTFOLIO_GUIDE.md)
 - [Architecture and algorithm choices](docs/ARCHITECTURE.md)
 - [Results and honest limitations](docs/RESULTS_AND_LIMITATIONS.md)
 - [Reproduction guide](docs/REPRODUCIBILITY.md)
@@ -163,6 +171,9 @@ a certified robot safety controller. The current evidence supports calibrated
 boundary reasoning and fixed-camera RGB-D orientation feasibility, while
 compound pose, heavy occlusion, blue-on-blue segmentation and moved-camera
 generalisation remain open problems.
+
+Code and documentation are released under the [MIT License](LICENSE). Raw
+laboratory recordings are not included.
 
 ## 中文简介
 
